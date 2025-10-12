@@ -29,10 +29,11 @@ body {
 
 .player-name-wrapper {
   text-align: center;
+  margin-top: 3em;
 }
 
 .player-name-wrapper input {
-  font-size: 18px;
+  font-size: 30px;
   padding: 8px 12px;
   border: unset;
   text-align: center;
@@ -44,11 +45,113 @@ body {
   font-size: 44px;
   font-weight: 300;
   color: #c7365f;
-  margin: 1em 0 0 0;
 }
 
-.button-helpers-wrapper {
-  margin-top: 1em;
+.dice-wrapper {
+  margin-top: 2em;
   display: flex;
   justify-content: space-around;
+}
+
+.currentScore {
+  background-color: #c7365f;
+  opacity: 0.8;
+  border-radius: 9px;
+  color: #fff;
+  width: 35%;
+  padding: 1em;
+  text-align: center;
+  transition: all 0.75s;
+  margin: 0 auto 3em;
+}
+
+.current-label {
+  margin-top: 0;
+  font-size: 26px;
+}
+
+.currentScore-value {
+  font-size: 26px;
+}
+
+.action-buttons-wrapper {
+  display: flex;
+  justify-content: space-between;
+  width: 70%;
+  margin: 2em auto;
+}
+
+.action-btn {
+  color: #444;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  font-family: inherit;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(10px);
+  padding: 0.7rem 2.5rem;
+  border-radius: 50rem;
+  box-shadow: 0 1.75rem 3.5rem rgba(0, 0, 0, 0.1);
+  transform: translateY(0);
+}
+
+.action-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2rem 3.5rem rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+}
+
+/* modal */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  font-size: 20px;
+}
+
+.modal-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.modal-buttons button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.modal-buttons button:first-child {
+  background: #ccc;
+}
+
+.modal-buttons button:last-child {
+  background: #c7365f;
+  color: white;
 }

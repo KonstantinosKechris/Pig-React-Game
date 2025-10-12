@@ -2,10 +2,10 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [activePlayer, setActivePlayer] = useState("Player 1");
-
   const [player1, setPlayer1] = useState("Player 1");
   const [player2, setPlayer2] = useState("Player 2");
+
+  const [activePlayer, setActivePlayer] = useState(player1);
 
   const [totalScore1, setTotalScore1] = useState(0);
   const [totalScore2, setTotalScore2] = useState(0);
@@ -16,8 +16,10 @@ function App() {
   const [dice, setDice] = useState(null);
   const [winner, setWinner] = useState(null);
 
+  const [newGameModal, SetNewGameModal] = useState(false);
+
   const switchPlayer = () => {
-    setActivePlayer((prev) => (prev === "Player 1" ? "Player 2" : "Player 1"));
+    setActivePlayer((prev) => (prev === player1 ? player2 : player1));
   };
 
   const OnRollDiceClickHandler = () => {
@@ -29,7 +31,7 @@ function App() {
     if (rolled === 1) {
       switchPlayer();
     } else {
-      if (activePlayer === "Player 1") {
+      if (activePlayer === player1) {
         const newScore = currentScore1 + rolled;
         setCurrentScore1(newScore);
         if (newScore >= 20) {
@@ -56,20 +58,50 @@ function App() {
   };
 
   const OnNewGameClickHandler = () => {
-    setActivePlayer("Player 1");
+    SetNewGameModal(true);
+  };
+
+  const confirmNewGame = () => {
+    setActivePlayer(player1);
     setTotalScore1(0);
     setTotalScore2(0);
     setCurrentScore1(0);
     setCurrentScore2(0);
     setDice(null);
     setWinner(null);
+    SetNewGameModal(false);
+  };
+
+  const cancelNewGame = () => {
+    SetNewGameModal(false);
   };
 
   return (
     <>
-      <button onClick={OnNewGameClickHandler}>New Game</button>
+      <div className="action-buttons-wrapper">
+        <div>
+          <button className="action-btn" onClick={OnRollDiceClickHandler}>
+            🎲 Roll Dice
+          </button>
+        </div>
+
+        <div>
+          <button className="action-btn">📥 Hold</button>
+        </div>
+
+        <div>
+          <button className="action-btn" onClick={OnNewGameClickHandler}>
+            🔄 New Game
+          </button>
+        </div>
+      </div>
+
       <div className="game-container">
-        <div className="player-section active">
+        <div
+          className={`player-section ${
+            activePlayer === player1 ? "active" : ""
+          }`}
+        >
           <div className="player-name-wrapper">
             <input
               type="text"
@@ -80,13 +112,17 @@ function App() {
 
           <p className="total-score">{totalScore1}</p>
 
-          <div>
-            <p>Current</p>
-            <p>{currentScore1}</p>
+          <div className="currentScore">
+            <p className="current-label">Current</p>
+            <p className="currentScore-value">{currentScore1}</p>
           </div>
         </div>
 
-        <div className="player-section">
+        <div
+          className={`player-section ${
+            activePlayer === player2 ? "active" : ""
+          }`}
+        >
           <div className="player-name-wrapper">
             <input
               type="text"
@@ -97,15 +133,14 @@ function App() {
 
           <p className="total-score">{totalScore2}</p>
 
-          <div>
-            <p>Current</p>
-            <p>{currentScore2}</p>
+          <div className="currentScore">
+            <p className="current-label">Current</p>
+            <p className="currentScore-value">{currentScore2}</p>
           </div>
         </div>
       </div>
 
-      <div className="button-helpers-wrapper">
-        <button onClick={OnRollDiceClickHandler}>Roll Dice</button>
+      <div className="dice-wrapper">
         <div>
           {dice && (
             <img
@@ -115,8 +150,19 @@ function App() {
             />
           )}
         </div>
-        <button>Hold</button>
       </div>
+
+      {newGameModal && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <p>Are you sure you want to end the current game and start new?</p>
+            <div className="modal-buttons">
+              <button onClick={cancelNewGame}>No</button>
+              <button onClick={confirmNewGame}>Yes</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
