@@ -1,0 +1,13 @@
+.dice-wrapper {
+  margin-top: 2em;
+  display: flex;
+  justify-content: space-around;
+}
+
+@media (max-width: 576px) {
+  .dice-wrapper {
+    img {
+      width: 70px !important;
+    }
+  }
+}

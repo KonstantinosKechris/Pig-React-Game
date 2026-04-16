@@ -1,3 +1,5 @@
+import "./NewGameModal.scss";
+
 function NewGameModal({ OnCancelNewGame, OnConfirmNewGame }) {
   return (
     <>

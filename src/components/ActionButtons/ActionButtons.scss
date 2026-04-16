@@ -31,3 +31,10 @@
     }
   }
 }
+
+@media (max-width: 576px) {
+  .action-buttons-wrapper {
+    width: 100% !important;
+    margin: 1em 0 !important;
+  }
+}

@@ -1,0 +1,9 @@
+.modal-content {
+  border: none !important;
+}
+
+@media (max-width: 576px) {
+  .modal-content {
+    width: 70% !important;
+  }
+}

@@ -1,0 +1,66 @@
+.player-section {
+  width: 100%;
+
+  &.active {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .player-name-wrapper {
+    text-align: center;
+    margin-top: 3em;
+
+    input {
+      font-size: 30px;
+      padding: 8px 12px;
+      border: unset;
+      text-align: center;
+      background-color: transparent;
+    }
+  }
+
+  .total-score {
+    text-align: center;
+    font-size: 44px;
+    font-weight: 300;
+    color: #c7365f;
+  }
+
+  .currentScore {
+    background-color: #c7365f;
+    opacity: 0.8;
+    border-radius: 9px;
+    color: #fff;
+    width: 35%;
+    padding: 1em;
+    text-align: center;
+    transition: all 0.75s;
+    margin: 0 auto 3em;
+
+    .current-label {
+      margin-top: 0;
+      font-size: 26px;
+    }
+
+    .currentScore-value {
+      font-size: 26px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .player-name-wrapper {
+    margin-top: 0.5em !important;
+  }
+
+  .total-score {
+    margin: 0 !important;
+  }
+
+  .currentScore {
+    margin: 0 auto 0.5em !important;
+  }
+
+  .current-label {
+    margin-bottom: 0.5em !important;
+  }
+}

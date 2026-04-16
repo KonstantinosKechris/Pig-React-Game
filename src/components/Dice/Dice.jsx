@@ -1,3 +1,4 @@
+import "./Dice.scss";
 function Dice({ dice }) {
   return (
     <div className="dice-wrapper">

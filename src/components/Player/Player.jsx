@@ -1,3 +1,5 @@
+import "./Player.scss";
+
 function Player({ name, score, currentScore, isActive, onNameChange }) {
   return (
     <div className={`player-section ${isActive ? "active" : ""}`}>
