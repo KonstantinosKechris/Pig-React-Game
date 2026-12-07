@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import "./App.css";
+import "./App.scss";
 import RulesModal from "./components/RulesModal/RulesModal";
 import ActionButtons from "./components/ActionButtons/ActionButtons";
 import WinnerPopup from "./components/WinnerPopup/WinnerPopup";
