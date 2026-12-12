@@ -10,7 +10,7 @@ import Player from "./components/Player/Player";
 function App() {
   const [rulesPopupVisible, setRulesPopupVisible] = useState(false); // rules of the game
 
-  const [player1, setPlayer1] = useState("Player 1"); // names of the players
+  const [player1, setPlayer1] = useState("Player 1");
   const [player2, setPlayer2] = useState("Player 2");
 
   const [activePlayer, setActivePlayer] = useState(1);
@@ -39,6 +39,11 @@ function App() {
     setDice(rolled);
 
     if (rolled === 1) {
+      if (activePlayer === 1) {
+        setCurrentScore1((prev) => Math.floor(prev / 2));
+      } else {
+        setCurrentScore2((prev) => Math.floor(prev / 2));
+      }
       switchPlayer();
     } else {
       if (activePlayer === 1) {
@@ -53,6 +58,7 @@ function App() {
           setCurrentScore2(0);
           setDice(null);
           setWinner(null);
+          setActivePlayer(2);
         }
       } else {
         const newScore = currentScore2 + rolled;
@@ -66,6 +72,7 @@ function App() {
           setCurrentScore2(0);
           setDice(null);
           setWinner(null);
+          setActivePlayer(1);
         }
       }
     }
